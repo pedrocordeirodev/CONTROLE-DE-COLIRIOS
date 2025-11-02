@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Controle de Aplicação de Colírios — Benedito</title>
+  <style>
+    :root{--accent:#0b69a3;--muted:#666}
+    body{font-family:system-ui,-apple-system,Segoe UI,Roboto,Helvetica,Arial;line-height:1.4;margin:20px;color:#111}
+    header{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px}
+    h1{font-size:20px;margin:0}
+    p.sub{margin:0;color:var(--muted);font-size:13px}
+    table{width:100%;border-collapse:collapse;margin-top:12px}
+    th,td{border:1px solid #ddd;padding:8px;vertical-align:top}
+    th{background:var(--accent);color:#fff;text-align:left;font-weight:600}
+    .times{display:flex;flex-wrap:wrap;gap:8px}
+    .slot{display:inline-flex;align-items:center;gap:6px;padding:4px 6px;border-radius:6px;background:#f7f9fb}
+    label{cursor:pointer}
+    .controls{display:flex;gap:8px;align-items:center}
+    button{background:var(--accent);color:#fff;border:none;padding:8px 12px;border-radius:6px;cursor:pointer}
+    button.ghost{background:#fff;color:var(--accent);border:1px solid var(--accent)}
+    @media print{body{margin:6mm} .controls, header .sub{display:none} th{background:#000;color:#fff !important} .slot{background:transparent}}
+    .daycell{min-width:240px}
+  </style>
+</head>
+<body>
+  <header>
+    <div>
+      <h1>Controle de Aplicação de Colírios — Benedito</h1>
+      <p class="sub">Período: <strong>02/11/2025</strong> até <strong>12/11/2025</strong> (11 dias)</p>
+    </div>
+    <div class="controls">
+      <button onclick="window.print();">Imprimir / Salvar PDF</button>
+      <button class="ghost" onclick="resetAll()">Limpar marcações</button>
+    </div>
+  </header>
+
+  <table>
+    <thead>
+      <tr>
+        <th style="width:120px">Dia / Data</th>
+        <th>Tobramicina<br><small>6/6h — início 12:00</small></th>
+        <th>Lunah<br><small>4/4h — início 13:00</small></th>
+        <th>Cetrolac<br><small>8/8h — início 07:00</small></th>
+      </tr>
+    </thead>
+    <tbody>
+      <!-- Dia 1 -->
+      <tr>
+        <td class="daycell"><strong>Dia 1 — 02/11/2025</strong></td>
+        <td>
+          <div class="times">
+            <label class="slot"><input type="checkbox" name="t_1_00">00:00</label>
+            <label class="slot"><input type="checkbox" name="t_1_06">06:00</label>
+            <label class="slot"><input type="checkbox" name="t_1_12">12:00</label>
+            <label class="slot"><input type="checkbox" name="t_1_18">18:00</label>
+          </div>
+        </td>
+        <td>
+          <div class="times">
+            <label class="slot"><input type="checkbox" name="l_1_01">01:00</label>
+            <label class="slot"><input type="checkbox" name="l_1_05">05:00</label>
+            <label class="slot"><input type="checkbox" name="l_1_09">09:00</label>
+            <label class="slot"><input type="checkbox" name="l_1_13">13:00</label>
+            <label class="slot"><input type="checkbox" name="l_1_17">17:00</label>
+            <label class="slot"><input type="checkbox" name="l_1_21">21:00</label>
+          </div>
+        </td>
+        <td>
+          <div class="times">
+            <label class="slot"><input type="checkbox" name="c_1_07">07:00</label>
+            <label class="slot"><input type="checkbox" name="c_1_15">15:00</label>
+            <label class="slot"><input type="checkbox" name="c_1_23">23:00</label>
+          </div>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+
+  <script>
+    const start = new Date(2025, 10, 2);
+    const tbody = document.querySelector('table tbody');
+    function fmt(d){const dd=String(d.getDate()).padStart(2,'0');const mm=String(d.getMonth()+1).padStart(2,'0');const yyyy=d.getFullYear();return `${dd}/${mm}/${yyyy}`;}
+    for(let i=2;i<=11;i++){const day=new Date(start);day.setDate(start.getDate()+(i-1));const dateStr=fmt(day);const tr=document.createElement('tr');tr.innerHTML=`<td class="daycell"><strong>Dia ${i} — ${dateStr}</strong></td><td><div class="times"><label class="slot"><input type="checkbox" name="t_${i}_00">00:00</label><label class="slot"><input type="checkbox" name="t_${i}_06">06:00</label><label class="slot"><input type="checkbox" name="t_${i}_12">12:00</label><label class="slot"><input type="checkbox" name="t_${i}_18">18:00</label></div></td><td><div class="times"><label class="slot"><input type="checkbox" name="l_${i}_01">01:00</label><label class="slot"><input type="checkbox" name="l_${i}_05">05:00</label><label class="slot"><input type="checkbox" name="l_${i}_09">09:00</label><label class="slot"><input type="checkbox" name="l_${i}_13">13:00</label><label class="slot"><input type="checkbox" name="l_${i}_17">17:00</label><label class="slot"><input type="checkbox" name="l_${i}_21">21:00</label></div></td><td><div class="times"><label class="slot"><input type="checkbox" name="c_${i}_07">07:00</label><label class="slot"><input type="checkbox" name="c_${i}_15">15:00</label><label class="slot"><input type="checkbox" name="c_${i}_23">23:00</label></div></td>`;tbody.appendChild(tr);}function resetAll(){document.querySelectorAll('input[type=checkbox]').forEach(cb=>cb.checked=false);}  </script>
+</body>
+</html>
